@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Pregunta Importante 😊</title>
+    <style>
+        /* Estilos básicos de la página */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f7f7f7;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+        }
+
+        /* Contenedor principal de la tarjeta */
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        /* Estilo para la pregunta principal */
+        h1 {
+            color: #ff69b4; /* Rosa vibrante */
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        /* Contenedor de los botones */
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        /* Estilo general de los botones */
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 4px #999;
+        }
+
+        /* Estilo para el botón SÍ */
+        #btn-si {
+            background-color: #4CAF50; /* Verde */
+            color: white;
+        }
+
+        #btn-si:hover {
+            background-color: #45a049;
+        }
+
+        #btn-si:active {
+            box-shadow: 0 2px #666;
+            transform: translateY(2px);
+        }
+
+        /* Estilo para el botón NO (lo hacemos pequeño) */
+        #btn-no {
+            background-color: #f44336; /* Rojo */
+            color: white;
+            /* La hacemos pequeña inicialmente */
+            transform: scale(1);
+        }
+
+        #btn-no:hover {
+            background-color: #da190b;
+        }
+
+        /* Mensaje de respuesta */
+        #respuesta {
+            margin-top: 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            min-height: 30px; /* Para mantener el espacio */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>¿Quieres salir conmigo?</h1>
+
+    <div class="buttons">
+        <button id="btn-si" onclick="responderSi()">¡SÍ! 😍</button>
+
+        <button id="btn-no">Ahora no 😅</button>
+    </div>
+
+    <div id="respuesta"></div>
+</div>
+
+<script>
+    const btnNo = document.getElementById('btn-no');
+    const respuestaDiv = document.getElementById('respuesta');
+    const container = document.querySelector('.container');
+
+    // Array de frases divertidas para el botón NO
+    const frasesNo = [
+        "¿Estás segura? 😉",
+        "¡Inténtalo de nuevo!",
+        "¡Fallo al clickear!",
+        "Elige la otra opción 😊",
+        "¿Seguro que era NO?",
+        "El destino dice SÍ",
+        "¡El botón NO no funciona! 😂"
+    ];
+    let contador = 0;
+
+    // Función para mover el botón NO al hacer hover
+    btnNo.addEventListener('mouseover', () => {
+        // 1. Mostrar frase divertida
+        respuestaDiv.innerHTML = frasesNo[contador % frasesNo.length];
+        contador++;
+
+        // 2. Mover el botón NO
+
+        // Genera coordenadas aleatorias dentro del contenedor principal
+        const x = Math.random() * (container.offsetWidth - btnNo.offsetWidth - 20);
+        const y = Math.random() * (container.offsetHeight - btnNo.offsetHeight - 120);
+
+        // Aplica la nueva posición usando CSS
+        btnNo.style.position = 'absolute';
+        btnNo.style.left = x + 'px';
+        btnNo.style.top = y + 'px';
+
+        // 3. Hacer el botón SÍ más grande
+        const btnSi = document.getElementById('btn-si');
+        let escala = parseFloat(btnSi.style.transform.replace('scale(', '').replace(')', '')) || 1;
+        escala += 0.2; // Aumentar en 20% cada vez
+        btnSi.style.transform = `scale(${escala})`;
+        btnSi.textContent = `¡SÍ! ¡Definitivamente! 😍 (${Math.round((escala-1)*50)}%)`;
+    });
+
+    // Función que se ejecuta al presionar el botón SÍ
+    function responderSi() {
+        respuestaDiv.style.color = '#4CAF50';
+        respuestaDiv.innerHTML = '¡YEEEEES! 🎉 Dime cuándo y dónde y lo planeamos. ¡Estoy feliz!';
+
+        // Bloquea los botones para que ya no se puedan clickear
+        btnNo.removeEventListener('mouseover', arguments.callee);
+        btnNo.disabled = true;
+        document.getElementById('btn-si').disabled = true;
+
+        // Quita la posición absoluta del botón NO para que se vea bien
+        btnNo.style.position = 'static';
+        btnNo.style.transform = 'scale(1)';
+    }
+
+    // Restaurar posición absoluta para que funcione el movimiento
+    btnNo.style.position = 'relative';
+
+</script>
+</body>
+</html>
